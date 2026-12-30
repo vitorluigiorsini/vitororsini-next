@@ -41,7 +41,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={inter.variable}
-      data-theme="system"
+      data-theme="light"
       suppressHydrationWarning
     >
       <body className="bg-primary text-text-primary">
@@ -52,7 +52,7 @@ export default function RootLayout({
           id="theme-preference"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `try { var savedTheme = localStorage.getItem("theme"); if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme; } catch {}`,
+            __html: `try { var savedTheme = localStorage.getItem("theme"); var deviceTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : deviceTheme; } catch { document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }`,
           }}
         />
       </body>

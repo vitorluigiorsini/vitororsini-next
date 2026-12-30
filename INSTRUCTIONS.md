@@ -191,8 +191,8 @@ The metadata in `src/app/layout.tsx` reads from `SEO` automatically.
 
 Theme palettes are defined as `--theme-*` variables in `src/app/globals.css`:
 
-- `:root` contains paired light and dark values using CSS `light-dark()`.
-- `data-theme` sets the visitor's selected color scheme; the system preference is used before a saved choice exists.
+- `:root` contains the light palette and `:root[data-theme="dark"]` contains the dark palette.
+- The root theme attribute is initialized from a saved choice or the device preference before hydration, then updated when the visitor toggles themes.
 
 Keep `@theme inline` mapped to these variables so Tailwind color utilities follow the active palette. The theme anchors are glass blue `#DFF6FF` with chrome violet `#5F2CFF` in light mode, and toxic violet `#3D007A` with soft chrome `#E8ECF1` in dark mode.
 

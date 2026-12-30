@@ -16,6 +16,11 @@ export const translations = {
     toggle: { "pt-br": "Alternar tema de cores", en: "Toggle color theme" },
   },
 
+  languageText: {
+    switchToEnglish: { "pt-br": "Mudar idioma para inglês", en: "Switch language to English" },
+    switchToPortuguese: { "pt-br": "Mudar idioma para português", en: "Switch language to Portuguese" },
+  },
+
   heroText: {
     greeting: { "pt-br": "Oi, sou o", en: "Hi, I'm" },
     name: { "pt-br": "Vitor Orsini", en: "Vitor Orsini" },

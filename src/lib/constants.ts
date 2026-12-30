@@ -6,6 +6,7 @@ export type { TranslationPair, Translations };
 export const {
   navLinks,
   themeText,
+  languageText,
   services,
   experiences,
   technologies,

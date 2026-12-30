@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks, SOCIAL_LINKS, themeText } from "@/lib/constants";
+import {
+  languageText,
+  navLinks,
+  SOCIAL_LINKS,
+  themeText,
+} from "@/lib/constants";
 import { useAppLanguageContext } from "@/contexts/LanguageContext";
 import { useThemeContext } from "@/contexts/ThemeContext";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
-import { MdContrast } from "react-icons/md";
+import { LuMoon, LuSun } from "react-icons/lu";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => {
@@ -53,7 +58,11 @@ export function Navbar() {
                 className="opacity-60 hover:opacity-100 xs:h-7 xs:w-7 h-6 w-6 rounded-full flex justify-center items-center cursor-pointer"
                 aria-label="GitHub"
               >
-                <img src="/images/icon-github.png" alt="github" />
+                <img
+                  src="/images/icon-github.png"
+                  alt="github"
+                  className="social-icon"
+                />
               </button>
               <button
                 onClick={() =>
@@ -62,7 +71,11 @@ export function Navbar() {
                 className="opacity-60 hover:opacity-100 xs:h-7 xs:w-7 h-6 w-6 rounded-full flex justify-center items-center cursor-pointer"
                 aria-label="LinkedIn"
               >
-                <img src="/images/icon-linkedin.png" alt="linkedin" />
+                <img
+                  src="/images/icon-linkedin.png"
+                  alt="linkedin"
+                  className="social-icon"
+                />
               </button>
               <button
                 onClick={() =>
@@ -71,39 +84,41 @@ export function Navbar() {
                 className="opacity-60 hover:opacity-100 xs:h-7 xs:w-7 h-6 w-6 rounded-full flex justify-center items-center cursor-pointer"
                 aria-label="WhatsApp"
               >
-                <img src="/images/icon-whatsapp.png" alt="whatsapp" />
+                <img
+                  src="/images/icon-whatsapp.png"
+                  alt="whatsapp"
+                  className="social-icon"
+                />
               </button>
             </div>
           </div>
-          <div className="flex items-center gap-3 text-2xl sm:text-xl">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
-              onClick={languageOption === "en" ? toggleLanguage : undefined}
-              className={
-                languageOption === "pt-br"
-                  ? "border-b-2 cursor-default"
-                  : "cursor-pointer opacity-60 hover:opacity-100"
-              }
-            >
-              🇧🇷
-            </button>
-            <button
-              onClick={languageOption === "pt-br" ? toggleLanguage : undefined}
-              className={
+              type="button"
+              onClick={toggleLanguage}
+              className="flex h-7 min-w-7 items-center justify-center text-sm font-semibold tracking-wide text-text-secondary hover:text-secondary"
+              aria-label={
                 languageOption === "en"
-                  ? "border-b-2 cursor-default"
-                  : "cursor-pointer opacity-60 hover:opacity-100"
+                  ? t(languageText.switchToPortuguese)
+                  : t(languageText.switchToEnglish)
+              }
+              title={
+                languageOption === "en"
+                  ? t(languageText.switchToPortuguese)
+                  : t(languageText.switchToEnglish)
               }
             >
-              🇺🇸
+              {languageOption === "en" ? "EN" : "BR"}
             </button>
             <button
               type="button"
               onClick={toggleTheme}
-              className="hidden sm:flex h-7 w-7 items-center justify-center text-xl text-text-secondary hover:text-secondary"
+              className="flex h-7 w-7 items-center justify-center text-xl text-text-secondary hover:text-secondary"
               aria-label={t(themeText.toggle)}
               title={t(themeText.toggle)}
             >
-              <MdContrast aria-hidden="true" />
+              <LuSun className="theme-icon-sun" aria-hidden="true" />
+              <LuMoon className="theme-icon-moon" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -39,8 +39,8 @@ function ExperienceCard({ experience }: ExperienceCardProps) {
       contentArrowStyle={{ borderRight: "7px solid var(--theme-border)" }}
       date={tv(experience.date) as string}
       iconStyle={{
-        background: "var(--theme-surface-raised)",
-        border: "1px solid var(--theme-border)",
+        background: "#F8FAFC",
+        border: "1px solid #E2E8F0",
       }}
       icon={
         <div className="flex justify-center items-center w-full h-full p-1">
