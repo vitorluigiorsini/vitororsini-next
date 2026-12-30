@@ -1,6 +1,6 @@
 # Vitor Orsini | Portfolio
 
-A modern, minimalist portfolio website built with **Next.js**, **TypeScript**, **Framer Motion**, and a **Canvas 2D** animated background. Features a dark theme with sophisticated indigo accents, responsive design, smooth animations, and bilingual support (English/Portuguese).
+A modern, minimalist portfolio website built with **Next.js**, **TypeScript**, **Framer Motion**, and a **Canvas 2D** animated background. It features adaptive light and dark themes, responsive design, smooth animations, and bilingual support (English/Portuguese).
 
 ## Features
 
@@ -9,16 +9,18 @@ A modern, minimalist portfolio website built with **Next.js**, **TypeScript**, *
 - **Back to Top Button** — Floating button appears after scrolling (desktop only)
 - **Responsive Design** — Mobile-first approach with dedicated mobile navbar
 - **Smooth Animations** — Framer Motion for page transitions and micro-interactions
-- **Internationalization (i18n)** — English/Portuguese language toggle with flattened key-first structure
+- **Internationalization (i18n)** — English/Portuguese language toggle showing the active language as `EN` or `BR`
 - **Contact Form** — EmailJS integration with Zod validation
-- **Dark Theme** — Professional minimalist aesthetic with glass morphism effects
+- **Light and Dark Themes** — Uses the device preference on first visit and remembers a visitor's manual choice
+- **Theme Toggle** — Sun/moon control in the top navigation on desktop and mobile
+- **Theme-Aware UI** — Palettes cover forms, cards, social icons, timeline logos, gradients, and canvas particles
 - **Consistent UI** — Standardized button sizing, fixed-width CTA and contact buttons, responsive typography with mobile-optimized hero text
 
 ## Tech Stack
 
 | Category | Technologies |
 |----------|-------------|
-| **Framework** | Next.js 16 (App Router), React 18 |
+| **Framework** | Next.js 16 (App Router), React 19 |
 | **Language** | TypeScript |
 | **Package Manager** | pnpm |
 | **Styling** | Tailwind CSS v4 (CSS-based config) |
@@ -64,7 +66,8 @@ NEXT_PUBLIC_EMAILJS_API=your_emailjs_api_key
 │   │   ├── Footer.tsx, CTA.tsx, Section.tsx
 │   │   └── index.ts
 │   ├── contexts/
-│   │   └── LanguageContext.tsx    # i18n provider (t/tv)
+│   │   ├── LanguageContext.tsx    # i18n provider (t/tv)
+│   │   └── ThemeContext.tsx       # Theme preference and toggle
 │   ├── hooks/
 │   │   └── useScrollSpy.ts        # Scroll-based section detection
 │   └── lib/
@@ -96,12 +99,12 @@ NEXT_PUBLIC_EMAILJS_API=your_emailjs_api_key
 
 ## Design System
 
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `primary` | `#0A0F1C` | Background |
-| `secondary` | `#6366F1` | Accent |
-| `text-primary` | `#F8FAFC` | Main text |
-| `text-secondary` | `#94A3B8` | Secondary text |
+| Theme | Background | Accent | Main text | Secondary text |
+|-------|------------|--------|------------|---------------|
+| Dark | `#0A0F1C` | `#6366F1` | `#F8FAFC` | `#94A3B8` |
+| Light | `#F8FAFC` | `#4F46E5` | `#0F172A` | `#475569` |
+
+The selected theme is stored in browser local storage. Before a visitor chooses a theme, the portfolio follows the device preference.
 
 **Font:** Inter (variable, via `next/font/google`)
 **Spacing:** 4px / 8px grid basis
