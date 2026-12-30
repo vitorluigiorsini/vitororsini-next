@@ -54,6 +54,11 @@
   --theme-glass-tint: rgba(79, 70, 229, 0.1);
   --theme-glass-border: rgba(79, 70, 229, 0.32);
   --theme-glass-bottom-edge: rgba(79, 70, 229, 0.18);
+  --theme-card-glass-surface: rgba(255, 255, 255, 0.35);
+  --theme-card-glass-highlight: rgba(255, 255, 255, 0.88);
+  --theme-card-glass-tint: rgba(79, 70, 229, 0.2);
+  --theme-card-glass-border: rgba(79, 70, 229, 0.4);
+  --theme-card-glass-bottom-edge: rgba(79, 70, 229, 0.24);
   --theme-glass-shadow: rgba(15, 23, 42, 0.18);
   --theme-gray-50: #f8fafc;
   --theme-gray-100: #f1f5f9;
@@ -88,6 +93,11 @@
   --theme-glass-tint: rgba(129, 140, 248, 0.14);
   --theme-glass-border: rgba(165, 180, 252, 0.3);
   --theme-glass-bottom-edge: rgba(129, 140, 248, 0.24);
+  --theme-card-glass-surface: rgba(15, 23, 42, 0.42);
+  --theme-card-glass-highlight: rgba(255, 255, 255, 0.26);
+  --theme-card-glass-tint: rgba(129, 140, 248, 0.2);
+  --theme-card-glass-border: rgba(165, 180, 252, 0.4);
+  --theme-card-glass-bottom-edge: rgba(129, 140, 248, 0.3);
   --theme-glass-shadow: rgba(0, 0, 0, 0.38);
   --theme-gray-50: #f8fafc;
   --theme-gray-100: #f1f5f9;
@@ -142,16 +152,16 @@ body {
 
 .glass-surface {
   background:
-    radial-gradient(ellipse at 20% 0%, var(--theme-glass-highlight), transparent 56%),
-    linear-gradient(145deg, var(--theme-glass-tint), transparent 52%),
-    var(--theme-glass-surface);
-  border-color: var(--theme-glass-border);
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
-  backdrop-filter: blur(24px) saturate(175%);
+    radial-gradient(ellipse at 20% 0%, var(--theme-card-glass-highlight), transparent 52%),
+    linear-gradient(145deg, var(--theme-card-glass-tint), transparent 64%),
+    var(--theme-card-glass-surface);
+  border-color: var(--theme-card-glass-border);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  backdrop-filter: blur(30px) saturate(185%);
   box-shadow:
-    0 16px 34px var(--theme-glass-shadow),
-    inset 0 1px 0 var(--theme-glass-highlight),
-    inset 0 -1px 0 var(--theme-glass-bottom-edge);
+    0 20px 42px var(--theme-glass-shadow),
+    inset 0 1px 0 var(--theme-card-glass-highlight),
+    inset 0 -1px 0 var(--theme-card-glass-bottom-edge);
 }
 
 #mobileNav a {
