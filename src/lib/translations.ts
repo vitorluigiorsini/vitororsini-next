@@ -12,6 +12,10 @@ export const translations = {
     { id: "contact", title: { "pt-br": "Contato", en: "Contact" } },
   ],
 
+  themeText: {
+    toggle: { "pt-br": "Alternar tema de cores", en: "Toggle color theme" },
+  },
+
   heroText: {
     greeting: { "pt-br": "Oi, sou o", en: "Hi, I'm" },
     name: { "pt-br": "Vitor Orsini", en: "Vitor Orsini" },
@@ -51,7 +55,6 @@ export const translations = {
       title: { "pt-br": "Engenheiro de Software", en: "Software Engineer" },
       company_name: "Metha Energia",
       icon: "/images/company/methaenergia.png",
-      iconBg: "#E6DEDD",
       date: { "pt-br": "Fevereiro 2024 - Atualmente", en: "February 2024 - Current" },
       points: {
         "pt-br": [
@@ -76,7 +79,6 @@ export const translations = {
       title: { "pt-br": "Desenvolvedor Full Stack", en: "Full Stack Developer" },
       company_name: "Supra",
       icon: "/images/company/supra.png",
-      iconBg: "#383E56",
       date: { "pt-br": "Novembro 2023 - Fevereiro 2024", en: "November 2023 - February 2024" },
       points: {
         "pt-br": [
@@ -97,7 +99,6 @@ export const translations = {
       title: { "pt-br": "Desenvolvedor Full Stack", en: "Full Stack Developer" },
       company_name: "Ctrl Saúde",
       icon: "/images/company/ctrls.png",
-      iconBg: "#E6DEDD",
       date: { "pt-br": "Setembro 2022 - Novembro 2023", en: "September 2022 - November 2023" },
       points: {
         "pt-br": [

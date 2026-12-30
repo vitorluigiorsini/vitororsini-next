@@ -8,6 +8,8 @@ import { BiMessageSquareDetail } from "react-icons/bi";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useThemeContext } from "@/contexts/ThemeContext";
 import { MdContrast } from "react-icons/md";
+import { themeText } from "@/lib/constants";
+import { useAppLanguageContext } from "@/contexts/LanguageContext";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => {
@@ -32,6 +34,7 @@ function useIsMobile() {
 export function MobileNavbar() {
   const isMobile = useIsMobile();
   const { toggleTheme } = useThemeContext();
+  const { t } = useAppLanguageContext();
   const activeSection = useScrollSpy(["about", "experience", "projects", "contact"]);
 
   if (!isMobile) return null;
@@ -63,8 +66,8 @@ export function MobileNavbar() {
       <button
         type="button"
         onClick={toggleTheme}
-        aria-label="Toggle color theme"
-        title="Toggle color theme"
+        aria-label={t(themeText.toggle)}
+        title={t(themeText.toggle)}
       >
         <MdContrast aria-hidden="true" />
       </button>

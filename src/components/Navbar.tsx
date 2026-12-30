@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks, SOCIAL_LINKS } from "@/lib/constants";
+import { navLinks, SOCIAL_LINKS, themeText } from "@/lib/constants";
 import { useAppLanguageContext } from "@/contexts/LanguageContext";
 import { useThemeContext } from "@/contexts/ThemeContext";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
@@ -100,8 +100,8 @@ export function Navbar() {
               type="button"
               onClick={toggleTheme}
               className="hidden sm:flex h-7 w-7 items-center justify-center text-xl text-text-secondary hover:text-secondary"
-              aria-label="Toggle color theme"
-              title="Toggle color theme"
+              aria-label={t(themeText.toggle)}
+              title={t(themeText.toggle)}
             >
               <MdContrast aria-hidden="true" />
             </button>
