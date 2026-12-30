@@ -8,6 +8,7 @@ A modern, minimalist portfolio website built with **Next.js**, **TypeScript**, *
 - **Scroll Spy Navigation** — Automatic menu highlighting based on scroll position (desktop & mobile)
 - **Back to Top Button** — Floating button appears after scrolling (desktop only)
 - **Responsive Design** — Mobile-first approach with dedicated mobile navbar
+- **Glass Mobile Navigation** — Translucent, blurred bottom navigation for mobile in light and dark themes
 - **Smooth Animations** — Framer Motion for page transitions and micro-interactions
 - **Internationalization (i18n)** — English/Portuguese language toggle showing the active language as `EN` or `BR`
 - **Contact Form** — EmailJS integration with Zod validation
