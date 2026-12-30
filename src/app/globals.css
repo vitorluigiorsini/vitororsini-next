@@ -49,7 +49,11 @@
   --theme-border: rgba(15, 23, 42, 0.14);
   --theme-gradient-end: #818cf8;
   --theme-particle-rgb: 79, 70, 229;
-  --theme-glass-highlight: rgba(255, 255, 255, 0.88);
+  --theme-glass-surface: rgba(255, 255, 255, 0.58);
+  --theme-glass-highlight: rgba(255, 255, 255, 0.72);
+  --theme-glass-tint: rgba(79, 70, 229, 0.1);
+  --theme-glass-border: rgba(79, 70, 229, 0.32);
+  --theme-glass-bottom-edge: rgba(79, 70, 229, 0.18);
   --theme-glass-shadow: rgba(15, 23, 42, 0.18);
   --theme-gray-50: #f8fafc;
   --theme-gray-100: #f1f5f9;
@@ -79,7 +83,11 @@
   --theme-border: rgba(255, 255, 255, 0.1);
   --theme-gradient-end: #804dee;
   --theme-particle-rgb: 99, 102, 241;
-  --theme-glass-highlight: rgba(255, 255, 255, 0.38);
+  --theme-glass-surface: rgba(15, 23, 42, 0.62);
+  --theme-glass-highlight: rgba(255, 255, 255, 0.2);
+  --theme-glass-tint: rgba(129, 140, 248, 0.14);
+  --theme-glass-border: rgba(165, 180, 252, 0.3);
+  --theme-glass-bottom-edge: rgba(129, 140, 248, 0.24);
   --theme-glass-shadow: rgba(0, 0, 0, 0.38);
   --theme-gray-50: #f8fafc;
   --theme-gray-100: #f1f5f9;
@@ -110,10 +118,10 @@ body {
 
 #mobileNav {
   background:
-    radial-gradient(ellipse at 18% 0%, color-mix(in srgb, var(--theme-glass-highlight) 94%, transparent), transparent 58%),
-    linear-gradient(135deg, color-mix(in srgb, var(--theme-accent) 10%, transparent), transparent 52%),
-    color-mix(in srgb, var(--theme-surface) 68%, var(--theme-accent) 8%);
-  border: 1px solid color-mix(in srgb, var(--theme-border) 58%, var(--theme-glass-highlight) 42%);
+    radial-gradient(ellipse at 18% 0%, var(--theme-glass-highlight), transparent 58%),
+    linear-gradient(135deg, var(--theme-glass-tint), transparent 52%),
+    var(--theme-glass-surface);
+  border: 1px solid var(--theme-glass-border);
   width: max-content;
   padding: 0.7rem 1.7rem;
   z-index: 30;
@@ -128,22 +136,22 @@ body {
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow:
     0 16px 36px var(--theme-glass-shadow),
-    inset 0 1px 0 color-mix(in srgb, var(--theme-glass-highlight) 94%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--theme-accent) 18%, transparent);
+    inset 0 1px 0 var(--theme-glass-highlight),
+    inset 0 -1px 0 var(--theme-glass-bottom-edge);
 }
 
 .glass-surface {
   background:
-    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--theme-glass-highlight) 92%, transparent), transparent 56%),
-    linear-gradient(145deg, color-mix(in srgb, var(--theme-accent) 8%, transparent), transparent 52%),
-    color-mix(in srgb, var(--theme-surface) 66%, var(--theme-accent) 6%);
-  border-color: color-mix(in srgb, var(--theme-border) 58%, var(--theme-glass-highlight) 42%);
+    radial-gradient(ellipse at 20% 0%, var(--theme-glass-highlight), transparent 56%),
+    linear-gradient(145deg, var(--theme-glass-tint), transparent 52%),
+    var(--theme-glass-surface);
+  border-color: var(--theme-glass-border);
   -webkit-backdrop-filter: blur(24px) saturate(175%);
   backdrop-filter: blur(24px) saturate(175%);
   box-shadow:
     0 16px 34px var(--theme-glass-shadow),
-    inset 0 1px 0 color-mix(in srgb, var(--theme-glass-highlight) 94%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--theme-accent) 16%, transparent);
+    inset 0 1px 0 var(--theme-glass-highlight),
+    inset 0 -1px 0 var(--theme-glass-bottom-edge);
 }
 
 #mobileNav a {
