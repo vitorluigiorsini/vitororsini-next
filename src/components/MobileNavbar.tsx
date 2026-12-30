@@ -6,6 +6,8 @@ import { AiOutlineUser } from "react-icons/ai";
 import { SiKnowledgebase, SiLitiengine } from "react-icons/si";
 import { BiMessageSquareDetail } from "react-icons/bi";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { useThemeContext } from "@/contexts/ThemeContext";
+import { MdContrast } from "react-icons/md";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => {
@@ -29,6 +31,7 @@ function useIsMobile() {
 
 export function MobileNavbar() {
   const isMobile = useIsMobile();
+  const { toggleTheme } = useThemeContext();
   const activeSection = useScrollSpy(["about", "experience", "projects", "contact"]);
 
   if (!isMobile) return null;
@@ -57,6 +60,14 @@ export function MobileNavbar() {
       <a href="#contact" className={activeSection === "contact" ? "active" : ""}>
         <BiMessageSquareDetail />
       </a>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label="Toggle color theme"
+        title="Toggle color theme"
+      >
+        <MdContrast aria-hidden="true" />
+      </button>
     </nav>
   );
 }

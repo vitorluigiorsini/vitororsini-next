@@ -50,7 +50,7 @@ function ServiceCard({ index, title, icon }: ServiceCardProps) {
         variants={fadeIn("right", "spring", 0.5 * index, 0.75)}
         className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
       >
-        <div className="bg-gray-900/60 backdrop-blur rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col border border-white/5">
+        <div className="bg-surface/85 backdrop-blur rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col border border-border">
           <img src={icon} alt={title} className="w-16 h-16 object-contain" />
           <h3 className="text-text-primary text-[20px] font-bold text-center">{title}</h3>
         </div>

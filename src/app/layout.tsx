@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SEO } from "@/lib/constants";
 import { AppLanguageProvider } from "@/contexts/LanguageContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,9 +38,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-primary text-text-primary" suppressHydrationWarning>
-        <AppLanguageProvider>{children}</AppLanguageProvider>
+    <html
+      lang="en"
+      className={inter.variable}
+      data-theme="system"
+      suppressHydrationWarning
+    >
+      <body className="bg-primary text-text-primary">
+        <ThemeProvider>
+          <AppLanguageProvider>{children}</AppLanguageProvider>
+        </ThemeProvider>
+        <Script
+          id="theme-preference"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `try { var savedTheme = localStorage.getItem("theme"); if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme; } catch {}`,
+          }}
+        />
       </body>
     </html>
   );

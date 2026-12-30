@@ -87,18 +87,18 @@ export function Contact() {
 
         {!copiedToClipboard ? (
           <>
-            <p className="text-white font-medium mt-4 text-center">
+            <p className="text-text-primary font-medium mt-4 text-center">
               {t(contactText.copyToClipboardText)}
             </p>
             <button
               onClick={handleCopyEmail}
-              className="flex mx-auto mt-4 bg-secondary text-text-primary hover:bg-secondary/90 p-2.5 outline-none w-12 h-12 text-sm rounded-md transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 items-center justify-center cursor-pointer"
+              className="flex mx-auto mt-4 bg-secondary text-text-on-accent hover:bg-secondary/90 p-2.5 outline-none w-12 h-12 text-sm rounded-md transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 items-center justify-center cursor-pointer"
             >
               ✉️
             </button>
           </>
         ) : (
-          <p className="text-white font-medium mt-4 text-center">
+          <p className="text-text-primary font-medium mt-4 text-center">
             {t(contactText.copiedToClipboardText)}
           </p>
         )}
@@ -109,7 +109,7 @@ export function Contact() {
           className="mt-12 flex flex-col gap-4"
         >
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">
+            <span className="text-text-primary font-medium mb-2">
               {t(contactText.name)}
             </span>
             <input
@@ -118,7 +118,7 @@ export function Contact() {
               value={form.name}
               onChange={handleChange}
               placeholder={t(contactText.namePlaceholder)}
-              className="bg-gray-900/60 border border-white/10 placeholder:text-white/50 text-white rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-transparent"
+              className="bg-surface border border-border placeholder:text-text-secondary/70 text-text-primary rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary"
             />
             {errors.name && (
               <span className="text-red-400 text-xs mt-1">{errors.name}</span>
@@ -126,7 +126,7 @@ export function Contact() {
           </label>
 
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">
+            <span className="text-text-primary font-medium mb-2">
               {t(contactText.email)}
             </span>
             <input
@@ -135,7 +135,7 @@ export function Contact() {
               value={form.email}
               onChange={handleChange}
               placeholder={t(contactText.emailPlaceholder)}
-              className="bg-gray-900/60 border border-white/10 placeholder:text-white/50 text-white rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-transparent"
+              className="bg-surface border border-border placeholder:text-text-secondary/70 text-text-primary rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary"
             />
             {errors.email && (
               <span className="text-red-400 text-xs mt-1">{errors.email}</span>
@@ -143,7 +143,7 @@ export function Contact() {
           </label>
 
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">
+            <span className="text-text-primary font-medium mb-2">
               {t(contactText.message)}
             </span>
             <textarea
@@ -152,7 +152,7 @@ export function Contact() {
               value={form.message}
               onChange={handleChange}
               placeholder={t(contactText.messagePlaceholder)}
-              className="bg-gray-900/60 border border-white/10 placeholder:text-white/50 text-white rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-secondary/20 focus:border-transparent"
+              className="bg-surface border border-border placeholder:text-text-secondary/70 text-text-primary rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary"
             />
             {errors.message && (
               <span className="text-red-400 text-xs mt-1">{errors.message}</span>
@@ -164,7 +164,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="flex mx-auto mt-4 bg-secondary text-text-primary hover:bg-secondary/90 py-3 px-6 outline-none w-36 text-sm font-bold shadow-md shadow-primary rounded-lg transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+              className="flex mx-auto mt-4 bg-secondary text-text-on-accent hover:bg-secondary/90 py-3 px-6 outline-none w-36 text-sm font-bold shadow-md shadow-primary rounded-lg transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 items-center justify-center cursor-pointer disabled:cursor-not-allowed"
             >
               {loading ? t(contactText.sending) : t(contactText.send)}
             </button>

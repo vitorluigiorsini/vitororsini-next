@@ -57,7 +57,7 @@ function ProjectCard({
 
   return (
       <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
-        <div className="bg-gray-900/60 backdrop-blur p-4 rounded-xl sm:w-[360px] w-full border border-white/5 flex flex-col h-[420px]">
+        <div className="bg-surface/85 backdrop-blur p-4 rounded-xl sm:w-[360px] w-full border border-border flex flex-col h-[420px]">
           <div className="relative w-full h-[200px] rounded-xl overflow-hidden flex-shrink-0">
             <img src={image} alt={name} className="w-full h-full object-cover" />
           </div>
@@ -68,7 +68,7 @@ function ProjectCard({
               <div className="flex justify-end m-2">
                 <div
                   onClick={() => window.open(source_code_link, "_blank")}
-                  className="bg-black/50 hover:bg-black/70 p-1 w-8 h-8 rounded-full flex justify-center items-center cursor-pointer transition-all duration-150"
+                  className="bg-primary/55 hover:bg-primary/80 text-text-primary p-1 w-8 h-8 rounded-full flex justify-center items-center cursor-pointer transition-all duration-150"
                 >
                   <img src="/images/github.png" alt="github" className="w-5 h-5" />
                 </div>
@@ -83,7 +83,7 @@ function ProjectCard({
             {tags.map((tag) => (
               <p
                 key={tag.name}
-                className="text-xs text-text-secondary bg-gray-800/50 px-2 py-0.5 rounded"
+                className="text-xs text-text-secondary bg-surface-raised/70 px-2 py-0.5 rounded"
               >
                 #{tag.name}
               </p>

@@ -78,6 +78,10 @@ export function CanvasBackground() {
       const h = canvas.height;
       const mouse = mouseRef.current;
       const particles = particlesRef.current;
+      const particleColor =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--theme-particle-rgb")
+          .trim() || "95, 44, 255";
 
       ctx.clearRect(0, 0, w, h);
 
@@ -112,7 +116,7 @@ export function CanvasBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${particleColor}, ${p.alpha})`;
         ctx.fill();
       }
 
@@ -129,7 +133,7 @@ export function CanvasBackground() {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+            ctx.strokeStyle = `rgba(${particleColor}, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

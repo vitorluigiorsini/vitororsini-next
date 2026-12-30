@@ -19,7 +19,7 @@ This document explains how to update text, images, projects, experience, and oth
 | SEO keywords | `src/app/layout.tsx` → `metadata.keywords` |
 | Contact email / author name | `src/lib/constants.ts` → `CONTACT_INFO` |
 | EmailJS credentials | `.env` (copy from `.env.example`) |
-| Theme colors | `src/app/globals.css` → `@theme inline` |
+| Theme colors | `src/app/globals.css` → theme tokens |
 | Background animation | `src/components/CanvasBackground.tsx` (tune particles, colors, mouse) |
 | Logo / favicon | `public/images/logo.png` |
 
@@ -189,17 +189,13 @@ The metadata in `src/app/layout.tsx` reads from `SEO` automatically.
 
 ## 9. Changing Colors
 
-Edit `src/app/globals.css` inside `@theme inline`:
+Theme palettes are defined as `--theme-*` variables in `src/app/globals.css`:
 
-```css
-@theme inline {
-  --color-primary: #0A0F1C;   /* Main background */
-  --color-secondary: #6366F1;  /* Accent */
-  /* ... */
-}
-```
+- `:root` contains the light palette.
+- `:root[data-theme="dark"]` contains the dark palette.
+- The dark `prefers-color-scheme` rule supplies the system preference before the visitor makes a choice.
 
-Changes apply globally.
+Keep `@theme inline` mapped to these variables so Tailwind color utilities follow the active palette. The theme anchors are glass blue `#DFF6FF` with chrome violet `#5F2CFF` in light mode, and toxic violet `#3D007A` with soft chrome `#E8ECF1` in dark mode.
 
 ---
 
@@ -216,7 +212,7 @@ const MOUSE_INFLUENCE = 30;          // Mouse repulsion radius (px)
 const FADE_SPEED = 0.02;             // Fade-in rate per frame
 ```
 
-**To change colors**, edit the `fillStyle` and `strokeStyle` values:
+**To change colors**, edit `--theme-particle-rgb` in the theme tokens in `src/app/globals.css`. The canvas reads it so particle dots and connections follow the selected theme.
 
 ```ts
 ctx.fillStyle = `rgba(99, 102, 241, ${p.alpha})`;               // Particle color

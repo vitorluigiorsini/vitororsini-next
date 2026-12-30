@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { navLinks, SOCIAL_LINKS } from "@/lib/constants";
 import { useAppLanguageContext } from "@/contexts/LanguageContext";
+import { useThemeContext } from "@/contexts/ThemeContext";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { MdContrast } from "react-icons/md";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => {
@@ -27,6 +29,7 @@ function useIsMobile() {
 
 export function Navbar() {
   const { toggleLanguage, languageOption, t } = useAppLanguageContext();
+  const { toggleTheme } = useThemeContext();
   const isMobile = useIsMobile();
   const activeSection = useScrollSpy(["about", "experience", "projects", "contact"]);
 
@@ -72,7 +75,7 @@ export function Navbar() {
               </button>
             </div>
           </div>
-          <div className="flex gap-3 text-2xl sm:text-xl">
+          <div className="flex items-center gap-3 text-2xl sm:text-xl">
             <button
               onClick={languageOption === "en" ? toggleLanguage : undefined}
               className={
@@ -93,6 +96,15 @@ export function Navbar() {
             >
               🇺🇸
             </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="hidden sm:flex h-7 w-7 items-center justify-center text-xl text-text-secondary hover:text-secondary"
+              aria-label="Toggle color theme"
+              title="Toggle color theme"
+            >
+              <MdContrast aria-hidden="true" />
+            </button>
           </div>
         </div>
         {!isMobile && (
@@ -102,8 +114,8 @@ export function Navbar() {
                 key={link.id}
                 className={
                   activeSection === link.id
-                    ? "text-white hover:text-white text-[18px] font-medium cursor-pointer transition-colors duration-200"
-                    : "text-secondary hover:text-white text-[18px] font-medium cursor-pointer transition-colors duration-200"
+                    ? "text-text-primary hover:text-text-primary text-[18px] font-medium cursor-pointer transition-colors duration-200"
+                    : "text-secondary hover:text-text-primary text-[18px] font-medium cursor-pointer transition-colors duration-200"
                 }
               >
                 <a href={`#${link.id}`}>{t(link.title)}</a>

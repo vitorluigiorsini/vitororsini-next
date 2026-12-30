@@ -31,12 +31,12 @@ function ExperienceCard({ experience }: ExperienceCardProps) {
   return (
     <VerticalTimelineElement
       contentStyle={{
-        background: "rgba(10,15,28,0.6)",
-        color: "#fff",
+        background: "var(--theme-surface)",
+        color: "var(--theme-text-primary)",
         backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255,255,255,0.1)",
+        border: "1px solid var(--theme-border)",
       }}
-      contentArrowStyle={{ borderRight: "7px solid rgba(255,255,255,0.1)" }}
+      contentArrowStyle={{ borderRight: "7px solid var(--theme-border)" }}
       date={tv(experience.date) as string}
       iconStyle={{ background: experience.iconBg }}
       icon={

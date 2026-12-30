@@ -25,7 +25,7 @@ export function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className={`fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-secondary/90 hover:bg-secondary text-white flex items-center justify-center shadow-lg transition-all duration-300 transform hidden sm:flex ${
+      className={`fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-secondary/90 hover:bg-secondary text-text-on-accent flex items-center justify-center shadow-lg transition-all duration-300 transform hidden sm:flex ${
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-4 pointer-events-none"

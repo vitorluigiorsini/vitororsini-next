@@ -12,7 +12,7 @@ export function CTA() {
          href={CTAText.cvURL}
          rel="noopener noreferrer"
          target="_blank"
-         className="bg-secondary text-text-primary hover:bg-secondary/90 w-36 px-4 py-2 xs:px-6 xs:py-3 rounded-md transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap text-center cursor-pointer"
+         className="bg-secondary text-text-on-accent hover:bg-secondary/90 w-36 px-4 py-2 xs:px-6 xs:py-3 rounded-md transition-all duration-150 transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap text-center cursor-pointer"
        >
          {t(CTAText.download)}
        </a>
