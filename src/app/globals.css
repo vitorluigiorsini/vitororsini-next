@@ -49,12 +49,11 @@
   --theme-border: rgba(15, 23, 42, 0.14);
   --theme-gradient-end: #818cf8;
   --theme-particle-rgb: 79, 70, 229;
-  --theme-glass-surface: rgba(255, 255, 255, 0.58);
-  --theme-glass-highlight: rgba(255, 255, 255, 0.72);
-  --theme-glass-tint: rgba(79, 70, 229, 0.1);
+  --theme-glass-surface: rgba(255, 255, 255, 0.2);
+  --theme-glass-highlight: rgba(255, 255, 255, 0.36);
   --theme-glass-border: rgba(79, 70, 229, 0.32);
   --theme-glass-bottom-edge: rgba(79, 70, 229, 0.18);
-  --theme-card-glass-surface: rgba(129, 140, 248, 0.25);
+  --theme-card-glass-surface: rgba(255, 255, 255, 0.25);
   --theme-card-glass-highlight: rgba(255, 255, 255, 0.88);
   --theme-card-glass-border: rgba(79, 70, 229, 0.4);
   --theme-card-glass-bottom-edge: rgba(79, 70, 229, 0.24);
@@ -87,12 +86,11 @@
   --theme-border: rgba(255, 255, 255, 0.1);
   --theme-gradient-end: #804dee;
   --theme-particle-rgb: 99, 102, 241;
-  --theme-glass-surface: rgba(15, 23, 42, 0.62);
-  --theme-glass-highlight: rgba(255, 255, 255, 0.2);
-  --theme-glass-tint: rgba(129, 140, 248, 0.14);
+  --theme-glass-surface: rgba(15, 23, 42, 0.25);
+  --theme-glass-highlight: rgba(255, 255, 255, 0.14);
   --theme-glass-border: rgba(165, 180, 252, 0.3);
   --theme-glass-bottom-edge: rgba(129, 140, 248, 0.24);
-  --theme-card-glass-surface: rgba(99, 102, 241, 0.3);
+  --theme-card-glass-surface: rgba(15, 23, 42, 0.3);
   --theme-card-glass-highlight: rgba(255, 255, 255, 0.26);
   --theme-card-glass-border: rgba(165, 180, 252, 0.4);
   --theme-card-glass-bottom-edge: rgba(129, 140, 248, 0.3);
@@ -125,10 +123,7 @@ body {
 }
 
 #mobileNav {
-  background:
-    radial-gradient(ellipse at 18% 0%, var(--theme-glass-highlight), transparent 58%),
-    linear-gradient(135deg, var(--theme-glass-tint), transparent 52%),
-    var(--theme-glass-surface);
+  background: var(--theme-glass-surface);
   border: 1px solid var(--theme-glass-border);
   width: max-content;
   padding: 0.7rem 1.7rem;
