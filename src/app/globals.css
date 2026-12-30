@@ -53,10 +53,6 @@
   --theme-glass-highlight: rgba(255, 255, 255, 0.36);
   --theme-glass-border: rgba(79, 70, 229, 0.32);
   --theme-glass-bottom-edge: rgba(79, 70, 229, 0.18);
-  --theme-card-glass-surface: rgba(255, 255, 255, 0.25);
-  --theme-card-glass-highlight: rgba(255, 255, 255, 0.88);
-  --theme-card-glass-border: rgba(79, 70, 229, 0.4);
-  --theme-card-glass-bottom-edge: rgba(79, 70, 229, 0.24);
   --theme-glass-shadow: rgba(15, 23, 42, 0.18);
   --theme-gray-50: #f8fafc;
   --theme-gray-100: #f1f5f9;
@@ -90,10 +86,6 @@
   --theme-glass-highlight: rgba(255, 255, 255, 0.14);
   --theme-glass-border: rgba(165, 180, 252, 0.3);
   --theme-glass-bottom-edge: rgba(129, 140, 248, 0.24);
-  --theme-card-glass-surface: rgba(15, 23, 42, 0.3);
-  --theme-card-glass-highlight: rgba(255, 255, 255, 0.26);
-  --theme-card-glass-border: rgba(165, 180, 252, 0.4);
-  --theme-card-glass-bottom-edge: rgba(129, 140, 248, 0.3);
   --theme-glass-shadow: rgba(0, 0, 0, 0.38);
   --theme-gray-50: #f8fafc;
   --theme-gray-100: #f1f5f9;
@@ -141,31 +133,6 @@ body {
     0 16px 36px var(--theme-glass-shadow),
     inset 0 1px 0 var(--theme-glass-highlight),
     inset 0 -1px 0 var(--theme-glass-bottom-edge);
-}
-
-.glass-surface {
-  position: relative;
-  overflow: hidden;
-  background: var(--theme-card-glass-surface);
-  border-color: var(--theme-card-glass-border);
-  -webkit-backdrop-filter: blur(30px) saturate(185%);
-  backdrop-filter: blur(30px) saturate(185%);
-  box-shadow:
-    0 20px 42px var(--theme-glass-shadow),
-    inset 0 1px 0 var(--theme-card-glass-highlight),
-    inset 0 -1px 0 var(--theme-card-glass-bottom-edge);
-}
-
-.glass-surface::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--theme-card-glass-highlight), transparent);
-  pointer-events: none;
 }
 
 #mobileNav a {
